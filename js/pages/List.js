@@ -1,7 +1,7 @@
 import { store } from "../main.js";
 import { embed, getYoutubeIdFromUrl, getThumbnailFromId } from "../util.js";
 import { score } from "../score.js";
-import { fetchEditors, fetchList } from "../content.js";
+import { fetchEditors, fetchList, fetchFlags } from "../content.js";
 
 import Spinner from "../components/Spinner.js";
 import LevelAuthors from "../components/List/LevelAuthors.js";
