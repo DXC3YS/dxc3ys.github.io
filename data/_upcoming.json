@@ -1,1 +1,26 @@
-[]
+[
+    {
+        "name": "BPATA MPAKA",
+        "author": "Inex & more",
+        "verifier": "mysti9",
+        "progress": "32%",
+        "showcase": "https://www.youtube.com/watch?v=Hzx_7D7B7W4",
+        "estimatedRank": "#1"
+    },
+    {
+        "name": "Sanctity",
+        "author": "Mzero",
+        "verifier": "mysti9",
+        "progress": "42%",
+        "showcase": "https://www.youtube.com/watch?v=h-E4sD47VDo",
+        "estimatedRank": "#1"
+    },
+    {
+        "name": "SUPERHATEMEWORLD",
+        "author": "IcEDCave & more",
+        "verifier": "dxc3y",
+        "progress": "86%",
+        "showcase": "https://www.youtube.com/watch?v=GahU2Kdd3VU",
+        "estimatedRank": "#2"
+    }
+]
