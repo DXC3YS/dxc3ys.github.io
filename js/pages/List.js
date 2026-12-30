@@ -79,7 +79,15 @@ export default {
                                 <p>{{ record.percent }}%</p>
                             </td>
                             <td class="user">
-                                <a :href="record.link" target="_blank" class="type-label-lg">{{ record.user }}</a>
+                                <a :href="record.link" target="_blank" class="type-label-lg" style="display: inline-flex; align-items: center; gap: 0.45rem;">
+                                    <img
+                                        v-if="getFlag(record.user)"
+                                        :src="getFlag(record.user)"
+                                        :alt="record.user"
+                                        style="height: 0.9rem; border-radius: 2px;"
+                                    />
+                                    {{ record.user }}
+                                </a>
                             </td>
                             <td class="mobile">
                                 <img v-if="record.mobile" :src="\`/assets/phone-landscape\${store.dark ? '-dark' : ''}.svg\`" alt="Mobile">
@@ -141,6 +149,7 @@ export default {
     data: () => ({
         list: [],
         editors: [],
+        flags: {},
         loading: true,
         selected: 0,
         errors: [],
@@ -166,6 +175,7 @@ export default {
     async mounted() {
         this.list = await fetchList();
         this.editors = await fetchEditors();
+        this.flags = await fetchFlags();
 
         if (!this.list) {
             this.errors = [
@@ -186,13 +196,17 @@ export default {
 
         this.loading = false;
     },
-       methods: {
+    methods: {
         embed,
         score,
         getThumb(level) {
             const url = level.showcase || level.verification;
             const id = getYoutubeIdFromUrl(url);
             return id ? getThumbnailFromId(id) : "";
+        },
+        getFlag(user) {
+            const code = this.flags[user?.toLowerCase()];
+            return code ? `https://flagcdn.com{code}.png` : "";
         },
     },
 };
