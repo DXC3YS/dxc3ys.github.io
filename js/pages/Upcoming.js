@@ -58,11 +58,13 @@ export default {
             </div>
         </main>
     `,
-    data: () => ({
-        loading: true,
-        upcoming: [],
-    }),
-       methods: {
+    data() {
+        return {
+            loading: true,
+            upcoming: [],
+        };
+    },
+    methods: {
         getThumb(url) {
             if (!url) return null;
             const id = url.includes('v=')
@@ -72,11 +74,8 @@ export default {
             return 'https://' + host + '/vi/' + id + '/mqdefault.jpg';
         },
     },
-
-        },
-    },
     async mounted() {
-        const res = await fetch('/data/_upcoming.json');
+        const res = await fetch('/data/_upcoming.json?t=' + Date.now());
         this.upcoming = await res.json();
         this.loading = false;
     },
