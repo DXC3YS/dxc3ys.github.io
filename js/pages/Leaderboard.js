@@ -120,14 +120,13 @@ export default {
         this.flags = await fetchFlags();
         this.leaderboard = leaderboard;
         this.err = err;
-        // Hide loading spinner
         this.loading = false;
     },
     methods: {
         localize,
         getFlag(user) {
             const code = this.flags[user?.toLowerCase()];
-            return code ? `https://flagcdn.com{code}.png` : '';
+            return code ? ["https:/", "flagcdn.com", "w40", code + ".png"].join("/") : "";
         },
     },
 };
