@@ -1,5 +1,5 @@
 import { store } from "../main.js";
-import { embed } from "../util.js";
+import { embed, getYoutubeIdFromUrl } from "../util.js";
 import { score } from "../score.js";
 import { fetchEditors, fetchList } from "../content.js";
 
@@ -24,13 +24,27 @@ export default {
             <div class="list-container">
                 <table class="list" v-if="list">
                     <tr v-for="([level, err], i) in list">
-                        <td class="rank">
-                            <p v-if="i + 1 <= 150" class="type-label-lg">#{{ i + 1 }}</p>
-                            <p v-else class="type-label-lg">Legacy</p>
-                        </td>
-                        <td class="level" :class="{ 'active': selected == i, 'error': !level }">
-                            <button @click="selected = i">
-                                <span class="type-label-lg">{{ level?.name || \`Error (\${err}.json)\` }}</span>
+                        <td class="level" :class="{ 'active': selected == i, 'error': !level }" colspan="2">
+                            <button @click="selected = i" class="pointer-card">
+                                <img
+                                    v-if="level && getThumb(level)"
+                                    :src="getThumb(level)"
+                                    class="level-thumb"
+                                    alt="Thumbnail"
+                                />
+                                <div class="level-info" v-if="level">
+                                    <span class="type-label-lg level-title">
+                                        {{ i + 1 <= 50 ? '#' + (i + 1) : 'Legacy' }} – {{ level.name }}
+                                    </span>
+                                    <span class="level-author">published by {{ level.author }}</span>
+                                    <span class="level-points" v-if="i + 1 <= 25">
+                                        {{ score(i + 1, level.percentToQualify, level.percentToQualify) }} ({{ level.percentToQualify }}%) — {{ score(i + 1, 100, level.percentToQualify) }} (100%) points
+                                    </span>
+                                    <span class="level-points" v-else-if="i + 1 <= 50">
+                                        {{ score(i + 1, 100, 100) }} (100%) points
+                                    </span>
+                                </div>
+                                <span v-else class="type-label-lg">Error ({{ err }}.json)</span>
                             </button>
                         </td>
                     </tr>
@@ -56,8 +70,8 @@ export default {
                         </li>
                     </ul>
                     <h2>Records</h2>
-                    <p v-if="selected + 1 <= 75"><strong>{{ level.percentToQualify }}%</strong> or better to qualify</p>
-                    <p v-else-if="selected +1 <= 150"><strong>100%</strong> or better to qualify</p>
+                    <p v-if="selected + 1 <= 25"><strong>{{ level.percentToQualify }}%</strong> or better to qualify</p>
+                    <p v-else-if="selected + 1 <= 50"><strong>100%</strong> or better to qualify</p>
                     <p v-else>This level does not accept new records.</p>
                     <table class="records">
                         <tr v-for="record in level.records" class="record">
@@ -69,9 +83,6 @@ export default {
                             </td>
                             <td class="mobile">
                                 <img v-if="record.mobile" :src="\`/assets/phone-landscape\${store.dark ? '-dark' : ''}.svg\`" alt="Mobile">
-                            </td>
-                            <td class="hz">
-                                <p>{{ record.hz }}Hz</p>
                             </td>
                         </tr>
                     </table>
@@ -153,11 +164,9 @@ export default {
         },
     },
     async mounted() {
-        // Hide loading spinner
         this.list = await fetchList();
         this.editors = await fetchEditors();
 
-        // Error handling
         if (!this.list) {
             this.errors = [
                 "Failed to load list. Retry in a few minutes or notify list staff.",
@@ -180,5 +189,10 @@ export default {
     methods: {
         embed,
         score,
+        getThumb(level) {
+            const url = level.showcase || level.verification;
+            const id = getYoutubeIdFromUrl(url);
+            return id ? `https://youtube.com{id}/mqdefault.jpg` : "";
+        },
     },
 };
