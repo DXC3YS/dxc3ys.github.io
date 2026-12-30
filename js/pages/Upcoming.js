@@ -62,13 +62,17 @@ export default {
         loading: true,
         upcoming: [],
     }),
-    methods: {
+       methods: {
         getThumb(url) {
             if (!url) return null;
-            const match = url.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-            if (!match) return null;
+            const id = url.includes('v=')
+                ? url.split('v=').pop().slice(0, 11)
+                : url.split('/').pop().slice(0, 11);
             const host = 'i.' + 'ytimg' + '.com';
-            return 'https://' + host + '/vi/' + match[1] + '/mqdefault.jpg';
+            return 'https://' + host + '/vi/' + id + '/mqdefault.jpg';
+        },
+    },
+
         },
     },
     async mounted() {
