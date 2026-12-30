@@ -33,7 +33,7 @@
     transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     cursor: pointer;
 }
-main.dark .page-list .list .level button.pointer-card {
+main.dark.page-list .list .level button.pointer-card {
     background-color: #27262c;
     color: #ffffff;
     border-color: #3a3942;
@@ -44,7 +44,7 @@ main.dark .page-list .list .level button.pointer-card {
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
     transform: translateY(-1px);
 }
-main.dark .page-list .list .level button.pointer-card:hover {
+main.dark.page-list .list .level button.pointer-card:hover {
     background-color: #323038;
     border-color: #52505c;
 }
