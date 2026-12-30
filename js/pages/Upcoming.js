@@ -58,23 +58,22 @@ export default {
             </div>
         </main>
     `,
-    data() {
-        return {
-            loading: true,
-            upcoming: [],
-        };
-    },
+    data: () => ({
+        loading: true,
+        upcoming: [],
+    }),
     methods: {
         getThumb(url) {
             if (!url) return null;
             const id = url.includes('v=')
                 ? url.split('v=').pop().slice(0, 11)
                 : url.split('/').pop().slice(0, 11);
-            return 'https://ytimg.com' + id + '/mqdefault.jpg';
+            const host = 'i.' + 'ytimg' + '.com';
+            return 'https://' + host + '/vi/' + id + '/mqdefault.jpg';
         },
     },
     async mounted() {
-        const res = await fetch('/data/_upcoming.json?t=' + Date.now());
+        const res = await fetch('/data/_upcoming.json');
         this.upcoming = await res.json();
         this.loading = false;
     },
