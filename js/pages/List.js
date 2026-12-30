@@ -186,13 +186,13 @@ export default {
 
         this.loading = false;
     },
-    methods: {
+       methods: {
         embed,
         score,
         getThumb(level) {
             const url = level.showcase || level.verification;
             const id = getYoutubeIdFromUrl(url);
-            return id ? `https://youtube.com{id}/mqdefault.jpg` : "";
+            return id ? getThumbnailFromId(id) : "";
         },
     },
 };
