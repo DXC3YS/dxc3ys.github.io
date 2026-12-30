@@ -35,7 +35,7 @@ export default {
                             <div>
                                 <h3 class="type-title-md" style="margin: 0;">
                                     {{ level.name }}
-                                    <span v-if="level.estimatedRank" class="type-label-md" style="opacity: 0.65; margin-left: 0.35rem;">
+                                    <span v-if="level.estimatedRank" style="opacity: 0.65; font-size: 0.85em; font-weight: 500;">
                                         (Est. {{ level.estimatedRank }})
                                     </span>
                                 </h3>
@@ -67,7 +67,8 @@ export default {
             if (!url) return null;
             const match = url.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
             if (!match) return null;
-            return 'https://ytimg.com' + match[1] + '/mqdefault.jpg';
+            const host = 'i.' + 'ytimg' + '.com';
+            return 'https://' + host + '/vi/' + match[1] + '/mqdefault.jpg';
         },
     },
     async mounted() {
