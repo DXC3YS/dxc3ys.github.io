@@ -1,12 +1,14 @@
+@import url('https://googleapis.com');
+
 :root {
-    --color-background: white;
-    --color-on-background: black;
-    --color-background-hover: #eee;
-    --color-on-background-hover: black;
-    --color-primary: #0066ff;
-    --color-on-primary: white;
+    --color-background: #f5f5f5;
+    --color-on-background: #212121;
+    --color-background-hover: #eeeeee;
+    --color-on-background-hover: #000000;
+    --color-primary: #0881c6;
+    --color-on-primary: #ffffff;
     --color-error: #de0000;
-    --color-on-error: white;
+    --color-on-error: #ffffff;
 }
 
 main.dark,
@@ -26,6 +28,7 @@ header.dark {
 html,
 body {
     height: 100%;
+    font-family: 'Montserrat', sans-serif;
 }
 
 body {
@@ -39,10 +42,7 @@ main {
     background-color: var(--color-background);
     color: var(--color-on-background);
     display: grid;
-    grid-template-columns: minmax(16rem, 1fr) minmax(16rem, 2fr) minmax(
-            16em,
-            1fr
-        );
+    grid-template-columns: minmax(16rem, 1fr) minmax(16rem, 2fr) minmax(16em, 1fr);
     column-gap: 2rem;
 }
 
@@ -52,13 +52,16 @@ header {
     height: 4rem;
     background-color: var(--color-primary);
     color: var(--color-on-primary);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
+
 @media screen and (min-width: 1366px) {
     header {
         display: grid;
         padding-inline: 0;
     }
 }
+
 header .logo {
     justify-self: end;
     align-self: center;
@@ -66,6 +69,7 @@ header .logo {
     align-items: flex-end;
     gap: 1rem;
 }
+
 header .nav {
     flex: 1;
 }
@@ -77,6 +81,7 @@ main {
     grid-template-rows: minmax(0, 1fr);
     column-gap: 2rem;
 }
+
 main > div {
     overflow-y: auto;
 }
