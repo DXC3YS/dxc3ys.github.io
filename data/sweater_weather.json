@@ -1,0 +1,19 @@
+{
+    "id": 81148582,
+    "name": "Sweater Weather",
+    "author": "VelYT",
+    "creators": [
+        "VelYT"
+    ],
+    "verifier": "vive",
+    "verification": "https://www.youtube.com/watch?v=zl5cR1UHAJQ",
+    "percentToQualify": 61,
+    "password": "Free to Copy",
+    "records": [
+        {
+            "user": "victor",
+            "link": "https://www.youtube.com/watch?v=IW5KPU4FL4A",
+            "percent": 100
+        }
+    ]
+}
