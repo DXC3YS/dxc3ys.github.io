@@ -62,7 +62,7 @@ export default {
         loading: true,
         upcoming: [],
     }),
-    methods: {
+       methods: {
         getThumb(url) {
             if (!url) return null;
             const id = url.includes('v=')
