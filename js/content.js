@@ -46,6 +46,20 @@ export async function fetchEditors() {
     }
 }
 
+export async function fetchFlags() {
+    try {
+        const flagsResult = await fetch(`${dir}/_flags.json`);
+        const rawFlags = await flagsResult.json();
+        const flags = {};
+        for (const [user, code] of Object.entries(rawFlags)) {
+            flags[user.toLowerCase()] = code.toLowerCase();
+        }
+        return flags;
+    } catch {
+        return {};
+    }
+}
+
 export async function fetchLeaderboard() {
     const list = await fetchList();
 
