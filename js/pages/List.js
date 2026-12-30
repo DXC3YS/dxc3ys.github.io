@@ -1,5 +1,5 @@
 import { store } from "../main.js";
-import { embed, getYoutubeIdFromUrl } from "../util.js";
+import { embed, getYoutubeIdFromUrl, getThumbnailFromId } from "../util.js";
 import { score } from "../score.js";
 import { fetchEditors, fetchList } from "../content.js";
 
