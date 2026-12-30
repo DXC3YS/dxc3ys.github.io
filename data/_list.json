@@ -9,5 +9,6 @@
     "moment",
     "gravity",
     "bloodbath",
-    "sigma_interface"
+    "sigma_interface",
+    "heartbeat"
 ]
