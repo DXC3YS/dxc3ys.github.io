@@ -70,8 +70,7 @@ export default {
             const id = url.includes('v=')
                 ? url.split('v=').pop().slice(0, 11)
                 : url.split('/').pop().slice(0, 11);
-            const host = 'i.' + 'ytimg' + '.com';
-            return 'https://' + host + '/vi/' + id + '/mqdefault.jpg';
+            return 'https://ytimg.com' + id + '/mqdefault.jpg';
         },
     },
     async mounted() {
