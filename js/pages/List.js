@@ -105,7 +105,7 @@ export default {
                         <p class="error" v-for="error of errors">{{ error }}</p>
                     </div>
                     <div class="og">
-                        <p class="type-label-md">Website layout made by <a href="https://tsl.pages.dev/" target="_blank">TheShittyList</a></p>
+                        <p class="type-label-md">Website layout made by <a href="https://pages.dev" target="_blank">TheShittyList</a></p>
                     </div>
                     <template v-if="editors">
                         <h3>List Editors</h3>
@@ -206,7 +206,7 @@ export default {
         },
         getFlag(user) {
             const code = this.flags[user?.toLowerCase()];
-            return code ? `https://flagcdn.com{code}.png` : "";
+            return code ? ["https:/", "flagcdn.com", "w40", code + ".png"].join("/") : "";
         },
     },
 };
