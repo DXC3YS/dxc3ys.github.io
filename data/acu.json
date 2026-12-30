@@ -1,0 +1,29 @@
+{
+    "id": 61079355,
+    "name": "Acu",
+    "author": "neigefeu",
+    "creators": [
+        "neigefeu"
+    ],
+    "verifier": "mysti9",
+    "verification": "https://www.youtube.com/watch?v=JjH2zEiQtUs",
+    "percentToQualify": 61,
+    "password": "Free to Copy",
+    "records": [
+        {
+            "user": "vive",
+            "link": "https://www.youtube.com/watch?v=uXcvxI70Ayg",
+            "percent": 100
+        },
+        {
+            "user": "seb",
+            "link": "https://www.youtube.com/watch?v=4llLtKDPmuc",
+            "percent": 100
+        },
+        {
+            "user": "DXC3Y",
+            "link": "https://www.youtube.com/watch?v=vnE9IbQ8WQQ",
+            "percent": 100
+        }
+    ]
+}
