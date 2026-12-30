@@ -6,38 +6,54 @@ export default {
         <main v-if="loading">
             <Spinner></Spinner>
         </main>
-        <main v-else class="page-upcoming" style="padding: 2rem; max-width: 960px; margin: 0 auto; overflow-y: auto;">
-            <div style="margin-bottom: 1.5rem;">
-                <h1 class="type-headline-md">Upcoming Demons</h1>
-                <p class="type-body" style="opacity: 0.75; margin-top: 0.25rem;">
-                    Levels currently being verified or beaten by DVM members.
+        <main v-else class="page-upcoming">
+            <div style="grid-column: 2; padding-block: 2rem; display: flex; flex-direction: column; gap: 1.5rem;">
+                <div>
+                    <h1 class="type-headline-md">Upcoming Extremes</h1>
+                    <p class="type-body" style="opacity: 0.75; margin-top: 0.35rem;">
+                        Levels currently being verified or beaten by DVM members.
+                    </p>
+                </div>
+
+                <p v-if="upcoming.length === 0" class="type-body" style="opacity: 0.7;">
+                    No upcoming extremes listed yet.
                 </p>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 1rem;">
-                <div
-                    v-for="(level, i) in upcoming"
-                    :key="i"
-                    style="padding: 1.25rem 1.5rem; border-radius: 0.5rem; background: var(--color-background-hover); display: flex; justify-content: space-between; align-items: center; gap: 1rem;"
-                >
-                    <div>
-                        <h3 class="type-title-md" style="margin: 0;">
-                            {{ level.name }}
-                            <span v-if="level.estimatedRank" class="type-label-md" style="opacity: 0.65;">
-                                (Est. {{ level.estimatedRank }})
-                            </span>
-                        </h3>
-                        <p class="type-body" style="margin: 0.35rem 0 0; opacity: 0.85;">
-                            By <strong>{{ level.author }}</strong> &bull; Player: <strong>{{ level.verifier }}</strong> ({{ level.progress }})
-                        </p>
-                    </div>
-                    <a
-                        v-if="level.showcase"
-                        :href="level.showcase"
-                        target="_blank"
-                        class="btn type-label-lg"
+
+                <div v-else style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div
+                        v-for="(level, i) in upcoming"
+                        :key="i"
+                        style="padding: 1.25rem; border-radius: 0.5rem; background-color: var(--color-background-hover); display: flex; justify-content: space-between; align-items: center; gap: 1.25rem;"
                     >
-                        Watch Progress
-                    </a>
+                        <div style="display: flex; align-items: center; gap: 1.25rem;">
+                            <img
+                                v-if="getThumb(level.showcase)"
+                                :src="getThumb(level.showcase)"
+                                :alt="level.name"
+                                style="width: 140px; height: 79px; object-fit: cover; border-radius: 0.35rem; flex-shrink: 0;"
+                            />
+                            <div>
+                                <h3 class="type-title-md" style="margin: 0;">
+                                    {{ level.name }}
+                                    <span v-if="level.estimatedRank" class="type-label-md" style="opacity: 0.65; margin-left: 0.35rem;">
+                                        (Est. {{ level.estimatedRank }})
+                                    </span>
+                                </h3>
+                                <p class="type-body" style="margin: 0.35rem 0 0; opacity: 0.85;">
+                                    By <strong>{{ level.author }}</strong> &bull; Player: <strong>{{ level.verifier }}</strong> &bull; Best: <strong>{{ level.progress }}</strong>
+                                </p>
+                            </div>
+                        </div>
+                        <a
+                            v-if="level.showcase"
+                            :href="level.showcase"
+                            target="_blank"
+                            class="btn type-label-lg"
+                            style="flex-shrink: 0;"
+                        >
+                            Watch Progress
+                        </a>
+                    </div>
                 </div>
             </div>
         </main>
@@ -46,6 +62,14 @@ export default {
         loading: true,
         upcoming: [],
     }),
+    methods: {
+        getThumb(url) {
+            if (!url) return null;
+            const match = url.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            if (!match) return null;
+            return 'https://ytimg.com' + match[1] + '/mqdefault.jpg';
+        },
+    },
     async mounted() {
         const res = await fetch('/data/_upcoming.json');
         this.upcoming = await res.json();
